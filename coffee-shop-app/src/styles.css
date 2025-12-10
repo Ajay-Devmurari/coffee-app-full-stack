@@ -1,0 +1,15 @@
+/* You can add global styles to this file, and also import other style files */
+@import 'tailwindcss';
+
+@tailwind utilities;
+
+@layer utilities {
+  .icon-size {
+    font-size: 3rem; /* 48px */
+    inline-size: 3rem;
+    block-size: 3rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+}

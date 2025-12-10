@@ -1,0 +1,76 @@
+<section class="py-24 bg-[#faf6ee]">
+  <!-- actual button element with the same neon-ghost vibe -->
+  <button
+    type="button"
+    [routerLink]="['/']"
+    class="absolute top-6 left-6 z-20 inline-flex items-center gap-2 px-5 py-3 bg-white/10 backdrop-blur-md border border-white/20 hover:bg-white/20 hover:border-white/40 active:scale-95 transition-all duration-300 before:absolute before:inset-0 before:-z-10 before:rounded-full before:bg-linear-to-r before:from-amber-400 before:to-rose-400 before:opacity-0 hover:before:opacity-100 before:transition-opacity before:duration-300"
+  >
+    <svg
+      class="w-5 h-5 drop-shadow"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      viewBox="0 0 24 24"
+    >
+      <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+    </svg>
+    <span class="font-semibold tracking-wide">Home</span>
+  </button>
+
+  <div class="max-w-6xl mx-auto px-4 md:px-8">
+    <!-- HERO -->
+    <div
+      class="text-center mb-16 py-32 rounded-3xl relative overflow-hidden bg-cover bg-center bg-[url('assets/coffee-image2.svg')]"
+    >
+      <div class="absolute inset-0 bg-black/40 rounded-3xl"></div>
+      <div class="relative z-10">
+        <h3 class="text-5xl font-serif font-bold text-white">All Brews</h3>
+        <p class="mt-4 text-lg text-white/80">Explore all our handcrafted coffees</p>
+      </div>
+    </div>
+
+    <!-- FILTER BAR -->
+    <div class="flex flex-wrap justify-center gap-3 mb-12">
+      <button
+        class="px-5 py-2 rounded-full bg-amber-500 text-white font-medium shadow hover:bg-amber-600 transition"
+      >
+        All
+      </button>
+      <button
+        class="px-5 py-2 rounded-full bg-white text-stone-700 font-medium shadow hover:bg-amber-100 transition"
+      >
+        Espresso
+      </button>
+      <button
+        class="px-5 py-2 rounded-full bg-white text-stone-700 font-medium shadow hover:bg-amber-100 transition"
+      >
+        Cold
+      </button>
+      <button
+        class="px-5 py-2 rounded-full bg-white text-stone-700 font-medium shadow hover:bg-amber-100 transition"
+      >
+        Specialty
+      </button>
+    </div>
+
+    <!-- DYNAMIC COFFEE CARDS -->
+    @if (coffeeList$ | async; as coffeeList) {
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10">
+      @for (product of coffeeList; track $index) {
+        <app-coffee-card [product]="product" />
+      }
+    </div>
+
+    <!-- Load More -->
+    <div class="flex justify-center mt-16">
+      <button
+        class="px-10 py-3 bg-amber-500 text-black rounded-full font-semibold hover:bg-amber-400 transition-all shadow-md"
+      >
+        Load More Brews
+      </button>
+    </div>
+    } @else {
+    <div class="text-center text-stone-600">Loading coffees…</div>
+    }
+  </div>
+</section>

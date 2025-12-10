@@ -1,0 +1,11 @@
+version: "3.8"
+services:
+  postgres:
+    image: postgres
+    container_name: postgres_db_coffee
+    environment:
+      POSTGRES_USER: coffee
+      POSTGRES_PASSWORD: coffee
+      POSTGRES_DB: coffee_db
+    ports:
+      - "5454:5432"
